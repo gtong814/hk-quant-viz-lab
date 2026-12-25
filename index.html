@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="HK Quant Lab：港股通、CCASS 籌碼追蹤、形態突破與板塊輪動量化看板。"
+  />
+  <title>HK Quant Visualization Lab</title>
+
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --text: #17191d;
+      --muted: #707782;
+      --line: #e5e8ec;
+      --accent: #16a34a;
+      --max-width: 1400px;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Inter, "PingFang HK", "PingFang SC", "Microsoft JhengHei", Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 64px 0 80px;
+    }
+
+    .hero { margin-bottom: 38px; }
+    .eyebrow {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+    .hero p {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 18px 40px rgba(20, 28, 40, 0.08);
+      transform: translateY(-4px);
+    }
+    .card__number {
+      color: #9aa1aa;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .card h2 {
+      margin: 22px 0 10px;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .card__footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: 22px;
+      color: #545c67;
+      font-size: 12px;
+    }
+    .card__arrow {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f0f2f4;
+      transition: 0.2s ease;
+    }
+    .card:hover .card__arrow {
+      background: var(--accent);
+      color: #fff;
+      transform: translate(2px, -2px);
+    }
+
+    .footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 1120px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) {
+      .page { width: min(100%, calc(100% - 24px)); padding: 36px 0 54px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="hero">
+      <span class="eyebrow">HK QUANT VISUALIZATION LAB</span>
+      <h1>港股量化研究與視覺化實驗室</h1>
+      <p>
+        整合港股通掃描、Weinstein 階段分析、CCASS 券商籌碼追蹤與突破共振看板。
+        點擊任意卡片即可喺新分頁開啟對應 Dashboard（圖表統一採用升綠跌紅配色）。
+      </p>
+    </header>
+
+    <section class="grid" aria-label="港股量化看板列表">
+      <a class="card" href="https://gtong814.github.io/hk-breakout-resonance-dashboard/" target="_blank" rel="noopener">
+        <div>
+          <span class="card__number">01</span>
+          <h2>突破共振綜合看板</h2>
+          <p>整合技術突破訊號與 CCASS / 北水資金流向嘅總覽 Dashboard。</p>
+        </div>
+        <div class="card__footer"><span>Breakout Resonance</span><span class="card__arrow">↗</span></div>
+      </a>
+
+      <a class="card" href="https://gtong814.github.io/hk-weinstein-stage-dashboard/" target="_blank" rel="noopener">
+        <div>
+          <span class="card__number">02</span>
+          <h2>Weinstein 階段分析</h2>
+          <p>追蹤港股四階段週期、30 週均線趨勢與相對強度 RS 排名。</p>
+        </div>
+        <div class="card__footer"><span>Stage Analysis</span><span class="card__arrow">↗</span></div>
+      </a>
+
+      <a class="card" href="https://gtong814.github.io/hk-ggt-weinstein-dashboard/" target="_blank" rel="noopener">
+        <div>
+          <span class="card__number">03</span>
+          <h2>港股通 Weinstein 看板</h2>
+          <p>針對港股通成分股篩選第二階段突破與強勢板塊。</p>
+        </div>
+        <div class="card__footer"><span>GGT Weinstein</span><span class="card__arrow">↗</span></div>
+      </a>
+
+      <a class="card" href="https://gtong814.github.io/hk-ccass-alert/" target="_blank" rel="noopener">
+        <div>
+          <span class="card__number">04</span>
+          <h2>CCASS 異動警報</h2>
+          <p>監察重點券商席位持倉變動、增減倉比例與異常籌碼集中。</p>
+        </div>
+        <div class="card__footer"><span>CCASS Alert</span><span class="card__arrow">↗</span></div>
+      </a>
+
+      <a class="card" href="https://gtong814.github.io/hkex-ccass-dashboard/" target="_blank" rel="noopener">
+        <div>
+          <span class="card__number">05</span>
+          <h2>HKEX CCASS 追蹤看板</h2>
+          <p>港股券商持股分佈與北水資金淨流入趨勢視覺化。</p>
+        </div>
+        <div class="card__footer"><span>CCASS Dashboard</span><span class="card__arrow">↗</span></div>
+      </a>
+
+      <a class="card" href="https://gtong814.github.io/hk-market-monitor/" target="_blank" rel="noopener">
+        <div>
+          <span class="card__number">06</span>
+          <h2>大市寬度監控</h2>
+          <p>市場寬度（Market Breadth）、騰落指標與宏觀流動性狀態。</p>
+        </div>
+        <div class="card__footer"><span>Market Monitor</span><span class="card__arrow">↗</span></div>
+      </a>
+
+      <a class="card" href="https://gtong814.github.io/hk-ggt-meta-dashboard/" target="_blank" rel="noopener">
+        <div>
+          <span class="card__number">07</span>
+          <h2>港股通 M.E.T.A. 看板</h2>
+          <p>結合 J Law M.E.T.A. 框架與市場動能篩選潛力股。</p>
+        </div>
+        <div class="card__footer"><span>GGT M.E.T.A.</span><span class="card__arrow">↗</span></div>
+      </a>
+
+      <a class="card" href="./18-stock-kline-volume-ma/index.html" target="_blank" rel="noopener">
+        <div>
+          <span class="card__number">08</span>
+          <h2>港股 K線 + 量能實驗頁</h2>
+          <p>本地 ECharts 升綠跌紅 K 線、成交量與多周期均線測試頁面。</p>
+        </div>
+        <div class="card__footer"><span>HK K-Line + Volume</span><span class="card__arrow">↗</span></div>
+      </a>
+    </section>
+
+    <footer class="footer">
+      HK Quant Visualization Lab · GitHub Pages · 升綠跌紅配色標準
+    </footer>
+  </main>
+</body>
+</html>
